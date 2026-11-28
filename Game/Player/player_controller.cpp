@@ -1,10 +1,15 @@
 #include "player_controller.hpp"
 #include <iostream>
-#include <Engine/Debug/logger.h>
+#include <Engine/Debug/Logger/logger.h>
 #include <Engine/Input/keyboard.hpp>
 
 namespace Game
 {
+    void PlayerController::initialize(Engine::EngineContext& context)
+    {
+        m_context = &context;
+    }
+
     void PlayerController::update(ActionMap<GameAction>& input,
         const Engine::Keyboard& kb)
     {
@@ -22,10 +27,12 @@ namespace Game
 
     void PlayerController::jump()
     {
-		Engine::Logger::info(Engine::LogCategory::GAMEPLAY, "Player jumped!");
+        if (m_context)
+			m_context->get<Engine::Logger>().log(Engine::LogLevel::DEBUG, Engine::LogCategory::GAMEPLAY, "Player jumped!");
     }
     void PlayerController::move(float, float)
     {
-		Engine::Logger::info(Engine::LogCategory::GAMEPLAY, "Player moved!");
+		if (m_context)
+			m_context->get<Engine::Logger>().log(Engine::LogLevel::DEBUG, Engine::LogCategory::GAMEPLAY, "Player moved!");
     }
 }
