@@ -28,11 +28,11 @@ namespace Game
     void PlayerController::jump()
     {
         if (m_context)
-			m_context->get<Engine::Logger>().log(Engine::LogLevel::INFO, Engine::LogCategory::GAMEPLAY, "Player jumped!");
+			m_context->get<Engine::Logger>().log(Engine::LogLevel::DEBUG, Engine::LogCategory::GAMEPLAY, "Player jumped!");
     }
     void PlayerController::move(float, float)
     {
 		if (m_context)
-			m_context->get<Engine::Logger>().log(Engine::LogLevel::INFO, Engine::LogCategory::GAMEPLAY, "Player moved!");
+			m_context->get<Engine::Logger>().log(Engine::LogLevel::DEBUG, Engine::LogCategory::GAMEPLAY, "Player moved!");
     }
 }

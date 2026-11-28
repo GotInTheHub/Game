@@ -87,10 +87,13 @@
     <ClInclude Include="Engine\Debug\Console\console_command_registry.hpp">
       <Filter>Debug\Console</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\System\engine_system.h">
-      <Filter>System</Filter>
-    </ClInclude>
     <ClInclude Include="Engine\Core\engine_context.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Core\engine_config.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Core\engine_system.h">
       <Filter>Core</Filter>
     </ClInclude>
   </ItemGroup>

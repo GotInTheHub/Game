@@ -26,7 +26,7 @@ namespace Engine
     struct LogEntry {
         LogLevel level;
         LogCategory category;
-        char message[256];
         uint64_t timestamp;
+        char message[256];
     };
 }
