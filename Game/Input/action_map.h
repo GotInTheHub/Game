@@ -2,51 +2,90 @@
 
 #include <array>
 #include <utility>
-#include <Engine/Input/keyboard.hpp>
+#include <Engine/Input/input_system.hpp>
+#include "game_action.hpp"
 
 namespace Game
 {
+	struct Binding
+	{
+		Engine::Key key = Engine::Key::Unknown;
+		Engine::MouseButton mouseButton = Engine::MouseButton::Count;
+		Engine::Key positive = Engine::Key::Unknown;
+		Engine::Key negative = Engine::Key::Unknown;
+		bool hasKey() const { return key != Engine::Key::Unknown; }
+		bool hasMouseButton() const { return mouseButton != Engine::MouseButton::Count; }
+		bool hasAxis() const { return positive != Engine::Key::Unknown || negative != Engine::Key::Unknown; }
+	};
+
 	template<typename TAction>
 	class ActionMap
 	{
 	public:
-		void bind(TAction action, Engine::Key key)
+		bool bind(TAction action, Engine::Key key)
 		{
-			m_keys[static_cast<size_t>(action)] = key;
+			if (key == Engine::Key::Unknown)
+				return false;
+
+			m_bindings[static_cast<size_t>(action)].key = key;
+
+			return true;
 		}
 
-		void bindAxis(TAction action, Engine::Key positive, Engine::Key negative)
+		bool bind(TAction action, Engine::MouseButton button)
 		{
-			m_axes[static_cast<size_t>(action)] = { positive, negative };
+			if (button == Engine::MouseButton::Count)
+				return false;
+
+			m_bindings[static_cast<size_t>(action)].mouseButton = button;
+			return true;
 		}
 
-		bool isPressed(TAction action, const Engine::Keyboard& keyboard)
+		bool bindAxis(TAction action, Engine::Key positive, Engine::Key negative)
 		{
-			return keyboard.isPressed(m_keys[static_cast<size_t>(action)]);
+			if (positive == Engine::Key::Unknown || negative == Engine::Key::Unknown)
+				return false;
+
+			m_bindings[static_cast<size_t>(action)].positive = positive;
+			m_bindings[static_cast<size_t>(action)].negative = negative;
+
+			return true;
 		}
 
-		bool isDown(TAction action, const Engine::Keyboard& keyboard)
+		bool isPressed(TAction action, Engine::InputSystem& input) const
 		{
-			return keyboard.isDown(m_keys[static_cast<size_t>(action)]);
+			const Binding& binding = m_bindings[static_cast<size_t>(action)];
+			return (binding.hasKey() && input.keyboard().isPressed(binding.key)) ||
+				(binding.hasMouseButton() && input.mouse().isPressed(binding.mouseButton));
 		}
 
-		float getAxis(TAction action, const Engine::Keyboard& keyboard)
+		bool isDown(TAction action, Engine::InputSystem& input) const
 		{
-			const auto& [pos, neg] = m_axes[static_cast<size_t>(action)];
+			const Binding& binding = m_bindings[static_cast<size_t>(action)];
+			return (binding.hasKey() && input.keyboard().isDown(binding.key)) ||
+				(binding.hasMouseButton() && input.mouse().isDown(binding.mouseButton));
+		}
+
+		float getAxis(TAction action, Engine::InputSystem& input) const
+		{
+			if (!m_bindings[static_cast<size_t>(action)].hasAxis())
+				return 0.0f;
+
+			const Engine::Key pos = m_bindings[static_cast<size_t>(action)].positive;
+			const Engine::Key neg = m_bindings[static_cast<size_t>(action)].negative;
 
 			float value = 0.0f;
 
-			if (keyboard.isDown(pos))
+			if (input.keyboard().isDown(pos))
 				value += 1.0f;
 
-			if (keyboard.isDown(neg))
+			if (input.keyboard().isDown(neg))
 				value -= 1.0f;
 
 			return value;
 		}
 
 	private:
-		std::array<Engine::Key, static_cast<size_t>(Engine::Key::Count)> m_keys;
-		std::array<std::pair<Engine::Key, Engine::Key>, static_cast<size_t>(Engine::Key::Count)> m_axes;
+		std::array<Binding, static_cast<size_t>(TAction::Count)> m_bindings;
 	};
 }

@@ -78,7 +78,8 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\zmmintrin.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\ammintrin.h",
             "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\input\\keyboard.hpp",
-            "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\input\\key.hpp"
+            "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\input\\key.hpp",
+            "c:\\users\\tristan\\appdata\\roaming\\github\\game\\game\\input\\game_action.hpp"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

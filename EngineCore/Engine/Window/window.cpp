@@ -53,18 +53,24 @@ namespace Engine
             {
                 auto* self = static_cast<Window*>(glfwGetWindowUserPointer(w));
                 if (!self || !self->m_input) return;
+                
+				if (button != GLFW_MOUSE_BUTTON_LEFT &&
+					button != GLFW_MOUSE_BUTTON_RIGHT &&
+					button != GLFW_MOUSE_BUTTON_MIDDLE)
+					return;
+                else {
+                    auto& mouse = self->m_input->mouse();
 
-                auto& mouse = self->m_input->mouse();
+                    MouseButton b =
+                        (button == GLFW_MOUSE_BUTTON_LEFT) ? MouseButton::Left :
+                        (button == GLFW_MOUSE_BUTTON_RIGHT) ? MouseButton::Right :
+                        MouseButton::Middle;
 
-                MouseButton b =
-                    (button == GLFW_MOUSE_BUTTON_LEFT) ? MouseButton::Left :
-                    (button == GLFW_MOUSE_BUTTON_RIGHT) ? MouseButton::Right :
-                    MouseButton::Middle;
-
-                if (action == GLFW_PRESS)
-                    mouse.press(b);
-                else
-                    mouse.release(b);
+                    if (action == GLFW_PRESS)
+                        mouse.press(b);
+                    else
+                        mouse.release(b);
+                }
             });
 
         // CURSOR

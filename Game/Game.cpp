@@ -7,8 +7,8 @@ namespace Game
 		m_player.initialize(engine.context());
 
         m_controls.bind(GameAction::Jump, Engine::Key::Space);
-        m_controls.bind(GameAction::Shoot, Engine::Key::Escape);
-		m_controls.bind(GameAction::Exit, Engine::Key::Escape);
+        m_controls.bind(GameAction::Shoot, Engine::MouseButton::Left);
+        m_controls.bind(GameAction::Exit, Engine::Key::Escape);
 
         m_controls.bindAxis(GameAction::MoveForward,
             Engine::Key::W,
@@ -21,11 +21,11 @@ namespace Game
 
     void Game::update(Engine::Engine& engine)
     {
-        auto& kb = engine.input().keyboard();
+		Engine::InputSystem& input = engine.input();
 
-        m_player.update(m_controls, kb);
+		m_player.update(m_controls, input);
 
-		if (m_controls.isPressed(GameAction::Exit, kb))
+		if (m_controls.isPressed(GameAction::Exit, input))
 		{
 			engine.shutdown();
 		}

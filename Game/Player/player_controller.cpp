@@ -10,19 +10,21 @@ namespace Game
         m_context = &context;
     }
 
-    void PlayerController::update(ActionMap<GameAction>& input,
-        const Engine::Keyboard& kb)
+    void PlayerController::update(ActionMap<GameAction>& input, Engine::InputSystem& inputSystem)
     {
-        float x = input.getAxis(GameAction::MoveRight, kb);
-        float z = input.getAxis(GameAction::MoveForward, kb);
+        float x = input.getAxis(GameAction::MoveRight, inputSystem);
+        float z = input.getAxis(GameAction::MoveForward, inputSystem);
 
 
         if (x != 0.0f || z != 0.0f) {
             move(x, z);
         }
 
-        if (input.isPressed(GameAction::Jump, kb))
+        if (input.isPressed(GameAction::Jump, inputSystem))
             jump();
+
+        if (input.isPressed(GameAction::Shoot, inputSystem))
+            shoot();
     }
 
     void PlayerController::jump()
@@ -34,5 +36,9 @@ namespace Game
     {
 		if (m_context)
 			m_context->get<Engine::Logger>().log(Engine::LogLevel::DEBUG, Engine::LogCategory::GAMEPLAY, "Player moved!");
+    }
+    void PlayerController::shoot() {
+        if (m_context)
+			m_context->get<Engine::Logger>().log(Engine::LogLevel::DEBUG, Engine::LogCategory::GAMEPLAY, "Player shot!");
     }
 }
