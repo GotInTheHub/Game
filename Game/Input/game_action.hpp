@@ -8,6 +8,9 @@ namespace Game
         MoveRight,
         Jump,
         Shoot,
-        Exit
+        Exit,
+
+
+		Count
     };
 }

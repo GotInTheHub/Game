@@ -2,7 +2,7 @@
 
 #include "../Input/action_map.h"
 #include "../Input/game_action.hpp"
-#include <Engine/Input/keyboard.hpp>
+#include <Engine/Input/input_system.hpp>
 #include <Engine/Core/engine_context.h>
 
 namespace Game
@@ -11,10 +11,10 @@ namespace Game
     {
     public:
 		void initialize(Engine::EngineContext& context);
-        void update(ActionMap<GameAction>& input,
-            const Engine::Keyboard& kb);
+        void update(ActionMap<GameAction>& input, Engine::InputSystem& inputSystem);
 
         void jump();
+        void shoot();
         void move(float x, float z);
 
     private:
