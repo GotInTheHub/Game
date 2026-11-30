@@ -106,6 +106,9 @@ namespace Engine
 
     Window& Engine::window()
     {
+		if (!m_window)
+			throw std::runtime_error("Engine window not initialized");
+
         return *m_window;
     }
 

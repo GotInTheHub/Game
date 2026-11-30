@@ -6,7 +6,10 @@ namespace Engine
 {
     Window::Window(int width, int height, const char* title)
     {
-        glfwInit();
+        if (!glfwInit())
+        {
+            throw std::runtime_error("Failed to initialize GLFW");
+        }
 
         m_window = glfwCreateWindow(width, height, title, nullptr, nullptr);
 
