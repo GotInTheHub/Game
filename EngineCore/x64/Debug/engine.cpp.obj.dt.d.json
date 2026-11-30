@@ -318,7 +318,13 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\ostream",
             "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\graphics\\renderer.h",
             "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\graphics\\graphics_context.h",
-            "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\core\\engine_config.h"
+            "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\core\\engine_config.h",
+            "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\physics\\physics_system.h",
+            "c:\\users\\tristan\\appdata\\roaming\\github\\game\\enginecore\\engine\\core\\engine_system_fixed.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\algorithm",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_heap_algorithms.hpp",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_int128.hpp",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_minmax.hpp"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

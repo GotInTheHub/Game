@@ -1,4 +1,6 @@
 #include "engine.h"
+#include <algorithm>
+#include <cmath>
 
 namespace Engine
 {
@@ -12,8 +14,13 @@ namespace Engine
 
 	bool Engine::initialize(const EngineConfig& config)
 	{
-		if (m_window)
+		if (m_window || !std::isfinite(config.fixedTimeStep) || config.fixedTimeStep <= 0.0f ||
+			config.maxFixedStepsPerFrame == 0)
 			return false;
+
+		m_fixedTimeStep = config.fixedTimeStep;
+		m_maxFixedStepsPerFrame = config.maxFixedStepsPerFrame;
+		m_fixedAccumulator = 0.0f;
 
 		m_window = std::make_unique<Window>(
 			config.width,
@@ -30,13 +37,15 @@ namespace Engine
 		m_context.provide<InputSystem>(&m_input);
 		m_context.provide<Logger>(&m_logger);
 		m_context.provide<Console>(&m_console);
+		m_context.provide<PhysicsSystem>(&m_physics);
 		m_context.provide<Renderer>(&m_renderer);
 
 #ifdef _DEBUG
 		m_logger.setMinLogLevel(LogLevel::DEBUG);
 #endif
 
-        m_systems = { &m_logger, &m_console, &m_renderer };
+		m_systems = { &m_logger, &m_console, &m_physics, &m_renderer };
+		m_fixedUpdateSystems.clear();
 
 		for (IEngineSystem* system : m_systems)
 		{
@@ -47,6 +56,9 @@ namespace Engine
 				return false;
 			}
 			++m_initializedSystemCount;
+
+			if (auto* fixedSystem = dynamic_cast<IFixedUpdateSystem*>(system))
+				m_fixedUpdateSystems.push_back(fixedSystem);
 		}
 
 		m_initialized = true;
@@ -59,10 +71,23 @@ namespace Engine
 			return;
 
 		for (IEngineSystem* system : m_systems)
-		{
 			system->update(dt);
+
+		if (!std::isfinite(dt) || dt <= 0.0f)
+			return;
+
+		m_fixedAccumulator += (std::min)(dt, m_fixedTimeStep * m_maxFixedStepsPerFrame);
+
+		unsigned int steps = 0;
+		while (m_fixedAccumulator >= m_fixedTimeStep && steps < m_maxFixedStepsPerFrame)
+		{
+			for (IFixedUpdateSystem* system : m_fixedUpdateSystems)
+				system->fixedUpdate(m_fixedTimeStep);
+
+			m_fixedAccumulator -= m_fixedTimeStep;
+			++steps;
 		}
-    }
+	}
 
 	void Engine::requestQuit()
 	{
@@ -99,6 +124,8 @@ namespace Engine
 			m_systems[--m_initializedSystemCount]->shutdown();
 		}
 
+		m_fixedUpdateSystems.clear();
+		m_fixedAccumulator = 0.0f;
 		m_initialized = false;
 		if (m_window)
 			m_window->close();

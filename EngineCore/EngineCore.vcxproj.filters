@@ -28,6 +28,9 @@
     <Filter Include="Debug\Console">
       <UniqueIdentifier>{dc470619-b73b-42a7-8232-10b22e6e8903}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Physics">
+      <UniqueIdentifier>{20e5476e-74c5-4d46-a084-a20e531ea6d6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\Core\engine.h">
@@ -96,6 +99,12 @@
     <ClInclude Include="Engine\Core\engine_system.h">
       <Filter>Core</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Core\engine_system_fixed.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Physics\physics_system.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine\Core\engine.cpp">
@@ -130,6 +139,9 @@
     </ClCompile>
     <ClCompile Include="Engine\Debug\Console\console.cpp">
       <Filter>Debug\Console</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Physics\physics_system.cpp">
+      <Filter>Physics</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
