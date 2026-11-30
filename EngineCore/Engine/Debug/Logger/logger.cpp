@@ -16,7 +16,8 @@ namespace Engine {
         m_running = true;
 
 		m_worker = std::thread(&Logger::workerThread, this);
-
+        m_running = m_worker.joinable();
+        
         return m_running;
     }
 

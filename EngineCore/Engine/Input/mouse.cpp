@@ -20,19 +20,19 @@ namespace Engine
 
     void Mouse::setPosition(float x, float y)
     {
-        m_pos = { x, y };
+        const glm::vec2 newPosition{ x, y };
+        if (m_hasPosition)
+            m_delta += newPosition - m_pos;
+        else
+            m_hasPosition = true;
+
+        m_pos = newPosition;
     }
 
     void Mouse::beginFrame()
     {
         m_pressed.fill(false);
-
-        m_delta = {
-            m_pos.x - m_last.x,
-            m_pos.y - m_last.y
-        };
-
-        m_last = m_pos;
+        m_delta = {};
     }
 
     bool Mouse::isDown(MouseButton b) const

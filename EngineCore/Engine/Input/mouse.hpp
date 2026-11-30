@@ -33,7 +33,7 @@ namespace Engine
         std::array<bool, 3> m_pressed{};
 
         glm::vec2 m_pos{};
-        glm::vec2 m_last{};
         glm::vec2 m_delta{};
+        bool m_hasPosition = false;
     };
 }

@@ -17,11 +17,12 @@ namespace Engine
     class Engine
     {
     public:
-        Engine();
-		~Engine() = default;
+		Engine();
+		~Engine();
 
 		bool initialize(const EngineConfig& config);
-        void shutdown();
+		void requestQuit();
+		void shutdown();
 
 		void update(float dt);
         void beginFrame();
@@ -47,11 +48,10 @@ namespace Engine
 
 		EngineContext m_context;
 
-		// Drives initialize/update/shutdown uniformly instead of each
-		// system being wired up by hand in a different way. Order here IS
-		// execution order: Logger first (so everyone else can log during
-		// their own init), Renderer last (needs Window, already registered
-		// in m_context by the time this list runs).
+		// Drives initialize/update/shutdown uniformly. Order here is execution
+		// order; shutdown unwinds only successfully initialized systems.
 		std::vector<IEngineSystem*> m_systems;
+		size_t m_initializedSystemCount = 0;
+		bool m_initialized = false;
     };
 }

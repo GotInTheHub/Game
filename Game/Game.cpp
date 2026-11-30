@@ -26,15 +26,13 @@ namespace Game
 		m_player.update(m_controls, input);
 
 		if (m_controls.isPressed(GameAction::Exit, input))
-		{
-			engine.shutdown();
-		}
-    }
+			engine.requestQuit();
+	}
 
-    void Game::render(Engine::Engine&)
-    {}
+	void Game::render(Engine::Engine&)
+	{}
 
-    void Game::shutdown()
-    {
-    }
+	void Game::shutdown()
+	{
+	}
 }

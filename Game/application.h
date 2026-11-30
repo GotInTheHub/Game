@@ -9,11 +9,16 @@ namespace Game
     {
     public:
         Application();
+        ~Application();
 
         void run();
 
     private:
+        void shutdown();
+
         Engine::Engine m_engine;
         Game m_game;
+        bool m_gameInitialized = false;
+        bool m_shutdown = false;
     };
 }

@@ -2,17 +2,26 @@
 
 namespace Engine
 {
-    Engine::Engine()
-    { }
+	Engine::Engine()
+	{ }
 
-    bool Engine::initialize(const EngineConfig& config)
-    {
-        m_window = std::make_unique<Window>(
-            config.width,
-            config.height,
-            config.title.c_str()
-        );
-        m_window->setInputSystem(&m_input);
+	Engine::~Engine()
+	{
+		shutdown();
+	}
+
+	bool Engine::initialize(const EngineConfig& config)
+	{
+		if (m_window)
+			return false;
+
+		m_window = std::make_unique<Window>(
+			config.width,
+			config.height,
+			config.title.c_str()
+		);
+
+		m_window->setInputSystem(&m_input);
 
         // Register every system once, up front. From here on, adding a new
         // system is: add the member, add one provide<>() line, add it to
@@ -33,50 +42,67 @@ namespace Engine
 		{
 			if (!system->initialize(m_context))
 			{
+				system->shutdown();
+				shutdown();
 				return false;
 			}
+			++m_initializedSystemCount;
 		}
 
+		m_initialized = true;
 		return true;
-    }
+	}
 
-    void Engine::update(float dt)
-    {
+	void Engine::update(float dt)
+	{
+		if (!m_initialized)
+			return;
+
 		for (IEngineSystem* system : m_systems)
 		{
 			system->update(dt);
 		}
     }
 
-    void Engine::beginFrame()
-    {
-        m_window->pollEvents();
-    }
+	void Engine::requestQuit()
+	{
+		if (m_window)
+			m_window->close();
+	}
 
-    void Engine::endFrame()
-    {
-        // CRITICAL:
-        // reset per-frame input states AFTER game logic
-        m_input.beginFrame();
+	void Engine::beginFrame()
+	{
+		if (!m_initialized)
+			return;
 
-        m_window->swapBuffers();
-    }
+		m_input.beginFrame();
+		m_window->pollEvents();
+	}
 
-    bool Engine::isRunning() const
-    {
-        return !m_window->shouldClose();
-    }
+	void Engine::endFrame()
+	{
+		if (!m_initialized)
+			return;
 
-    void Engine::shutdown()
-    {
-		// Shut down in reverse order of initialization, to avoid dangling dependencies.
-		for (auto it = m_systems.rbegin(); it != m_systems.rend(); ++it)
+		m_renderer.endFrame();
+	}
+
+	bool Engine::isRunning() const
+	{
+		return m_initialized && m_window && !m_window->shouldClose();
+	}
+
+	void Engine::shutdown()
+	{
+		while (m_initializedSystemCount > 0)
 		{
-			(*it)->shutdown();
+			m_systems[--m_initializedSystemCount]->shutdown();
 		}
 
-        m_window->close();
-    }
+		m_initialized = false;
+		if (m_window)
+			m_window->close();
+	}
 
     Window& Engine::window()
     {

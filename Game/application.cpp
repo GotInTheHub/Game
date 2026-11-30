@@ -13,9 +13,15 @@ namespace Game
 			throw std::runtime_error("Failed to initialize engine");
 		}
 		m_game.initialize(m_engine);
-    }
+		m_gameInitialized = true;
+	}
 
-    void Application::run()
+	Application::~Application()
+	{
+		shutdown();
+	}
+
+	void Application::run()
     {
 		auto lastTime = std::chrono::steady_clock::now();
 
@@ -34,8 +40,21 @@ namespace Game
             m_engine.endFrame();
         }
 
-        m_game.shutdown();
+        shutdown();
+    }
 
-		m_engine.shutdown();
+    void Application::shutdown()
+    {
+        if (m_shutdown)
+            return;
+
+        if (m_gameInitialized)
+        {
+            m_game.shutdown();
+            m_gameInitialized = false;
+        }
+
+        m_engine.shutdown();
+        m_shutdown = true;
     }
 }
